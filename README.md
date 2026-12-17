@@ -61,10 +61,24 @@ finance_api/
 ├── routers/
 │   ├── __init__.py
 │   └── records.py     # the four endpoints
+├── tests/             # pytest suite (fresh SQLite file per test)
 ├── screenshots/       # Swagger UI calls
 ├── requirements.txt
+├── requirements-dev.txt
 └── README.md
 ```
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+17 tests cover the token check, create/list/get/delete, 404s and the 422
+validation rules (non-positive or text amounts, wrong type, bad dates, 1e999).
+Each test uses its own temporary database, so `finance.db` is never touched.
+They also run in CI on every push and pull request.
 
 ## Screenshots
 
